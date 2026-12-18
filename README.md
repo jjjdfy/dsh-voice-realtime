@@ -35,7 +35,7 @@ $DSH_HOME/speech-to-text/sensevoice/models/silero/silero_vad.onnx
 流式 Zipformer 是 sherpa-onnx 的 `streaming-zipformer-bilingual-zh-en-2023-02-20`，约 189 MB：
 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20.tar.bz2
 
-下载解压到 `$DSH_HOME/voice-realtime/`，目录名就对上了。`silero_vad.onnx` 是 DSH 官方语音输入下载的本地 SenseVoice 模型里带的。
+下载解压到 `$DSH_HOME/voice-realtime/`。注意：解压出来的目录名带 `sherpa-onnx-` 前缀，和默认找的目录名不一样，要改名或配 `modelDir`（见下面「注意」）。`silero_vad.onnx` 是 DSH 官方语音输入下载的本地 SenseVoice 模型里带的。
 
 ## 配置
 
@@ -86,6 +86,16 @@ dsh plugin --profile desktop add github:jjjdfy/dsh-voice-realtime
 - 默认流式识别与 `sensevoice-local` 都在本机。如果改了 `providerId` 走云端，整句音频会按那个 provider 的流程发出去。
 - 当前代码不保存音频文件；默认的 Host 日志 `host.log` 里会记最终转写文本。
 - 前端要识别 DSH 的「听写」按钮和输入框 DOM，当前只在 0.3.0-rc.4 上验证过，DSH 更新后可能要跟改。
+- **模型目录名对不上**：`sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20.tar.bz2` 解压出来的目录带 `sherpa-onnx-` 前缀（`sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20`），而默认 `modelDir` 找的是 `$DSH_HOME/voice-realtime/streaming-zipformer-bilingual-zh-en-2023-02-20`（不带前缀）。解压后把目录名去掉前缀，或者在 `cordis.patch.yml` 里用 `modelDir` 指向实际目录；否则会找不到模型。
+- **模型不在默认位置**：模型没放在 `$DSH_HOME/voice-realtime/` 下（比如放在别的盘或项目目录里）时，要在 profile 的 `cordis.patch.yml` 里给 `voice-realtime` 配 `modelDir` 指到真实路径。例如：
+
+  ```yaml
+  - id: voice-realtime
+    config:
+      modelDir: 'D:/models/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20'
+  ```
+
+  `vadModel` 也一样：默认位置（`$DSH_HOME/speech-to-text/sensevoice/models/silero/silero_vad.onnx`）没有文件时用配置覆盖。
 
 ## 许可
 
