@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Voice Realtime",
+    "description": "Hover the dictation mic for a switch. When on, speech streams into the draft and a reviewed sentence is sent automatically as a steer message."
+  }
+}
