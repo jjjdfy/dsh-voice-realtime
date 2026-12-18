@@ -1,0 +1,46 @@
+{
+  "name": "voice-realtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "语音实时输入：悬停在听写按钮上出现开关；开启后边说话边出字，复核后自动插话发送。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjjdfy/dsh-voice-realtime.git"
+  },
+  "homepage": "https://github.com/jjjdfy/dsh-voice-realtime#readme",
+  "bugs": {
+    "url": "https://github.com/jjjdfy/dsh-voice-realtime/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "voice-input",
+    "speech-to-text"
+  ]
+}
